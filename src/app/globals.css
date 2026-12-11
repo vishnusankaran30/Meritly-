@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Meritly theme tokens. Use these (bg-primary, text-muted, rounded-card…) instead of raw hex. */
+@theme {
+  --color-primary: #26215c;
+  --color-secondary: #534ab7;
+  --color-accent: #ef9f27;
+  --color-tint: #eeedfe;
+  --color-border: #cecbf6;
+  --color-muted: #7f77dd;
+  --color-highlight: #fac775;
+  --color-page: #ffffff;
+  --color-success: #085041;
+  --color-success-bg: #e1f5ee;
+  --color-error: #791f1f;
+  --color-error-bg: #fcebeb;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+}
+
+@theme inline {
+  /* Inter for English; Tamil glyphs fall through to Noto Sans Tamil. */
+  --font-sans: var(--font-inter), var(--font-tamil), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* Base button; use via btn-primary / btn-outline. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control border px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn border-primary bg-primary text-white hover:bg-secondary;
+  }
+  .btn-outline {
+    @apply btn border-border bg-page text-primary hover:bg-tint;
+  }
+  .card {
+    @apply rounded-card border border-border bg-page p-4;
+  }
+  .input {
+    @apply min-h-11 w-full rounded-control border border-border bg-page px-3 text-base text-primary placeholder:text-muted;
+  }
+}
